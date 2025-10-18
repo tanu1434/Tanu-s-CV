@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanu Verma | Business & Data Analyst Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" xintegrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #67e8f9, #0ea5e9);
+        }
+        .section-title {
+            color: #1e293b;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .skill-badge {
+            background-color: #e0f2fe;
+            color: #0c4a6e;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: 500;
+            display: inline-block;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .skill-badge:hover {
+            background-color: #bae6fd;
+        }
+        .btn-primary {
+            background-color: #0ea5e9;
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #0284c7;
+            transform: scale(1.05);
+        }
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: #1e293b;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            transition: background-color 0.3s, transform 0.3s;
+            cursor: pointer;
+        }
+         .btn-secondary:hover {
+            background-color: #cbd5e1;
+            transform: scale(1.05);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Modal styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-overlay.is-visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.is-visible .modal-content {
+             transform: translateY(0);
+        }
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            color: #64748b;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-slate-800">Tanu Verma</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-slate-600 hover:text-sky-600 font-medium">About</a>
+                <a href="#skills" class="text-slate-600 hover:text-sky-600 font-medium">Skills</a>
+                <a href="#projects" class="text-slate-600 hover:text-sky-600 font-medium">Projects</a>
+                <a href="#toolkit" class="text-slate-600 hover:text-sky-600 font-medium">Toolkit</a>
+                <a href="#experience" class="text-slate-600 hover:text-sky-600 font-medium">Experience</a>
+                <a href="#contact" class="text-slate-600 hover:text-sky-600 font-medium">Contact</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-slate-800 focus:outline-none">
+                    <i class="fas fa-bars fa-lg"></i>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+             <a href="#about" class="block py-2 text-slate-600 hover:text-sky-600">About</a>
+             <a href="#skills" class="block py-2 text-slate-600 hover:text-sky-600">Skills</a>
+             <a href="#projects" class="block py-2 text-slate-600 hover:text-sky-600">Projects</a>
+             <a href="#toolkit" class="block py-2 text-slate-600 hover:text-sky-600">Toolkit</a>
+             <a href="#experience" class="block py-2 text-slate-600 hover:text-sky-600">Experience</a>
+             <a href="#contact" class="block py-2 text-slate-600 hover:text-sky-600">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="hero-gradient">
+        <div class="container mx-auto px-6 py-24 text-center text-white">
+            <div class="max-w-4xl mx-auto">
+                <img src="https://placehold.co/150x150/FFFFFF/0ea5e9?text=TV" alt="Tanu Verma" class="w-40 h-40 rounded-full mx-auto mb-6 border-4 border-white/50 shadow-2xl">
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight tracking-tight">Business & Data Analyst</h1>
+                <p class="mt-4 text-xl md:text-2xl max-w-2xl mx-auto font-light">I transform raw data into clear, actionable insights that fuel strategic decision-making and drive business results.</p>
+                <div class="mt-10 flex justify-center space-x-4">
+                    <a href="#contact" class="btn-primary shadow-lg">
+                        <i class="fas fa-envelope mr-2"></i> Get In Touch
+                    </a>
+                    <button id="download-cv-btn" class="btn-secondary shadow-lg">
+                        <i class="fas fa-download mr-2"></i> Download Enhanced CV
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- About Me -->
+    <section id="about" class="bg-white py-24 fade-in-section">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-4 section-title">About Me</h2>
+            <p class="text-center text-slate-500 mb-12">My Story & Professional Philosophy</p>
+            <div class="max-w-3xl mx-auto text-center text-lg text-slate-700 leading-relaxed">
+                <p>As an MBA candidate specializing in Business Analytics, I bridge the gap between data and decision-making. My background in Electronics and Communication Engineering instilled a rigorous, problem-solving mindset, which I now apply to the world of business. I am passionate about dissecting business challenges, uncovering hidden patterns in data, and building models that not only predict outcomes but also prescribe actions. Whether it's optimizing inventory systems or identifying new market opportunities, I thrive on using my analytical toolkit to drive efficiency and growth.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="py-24 fade-in-section">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-4 section-title">Core Competencies</h2>
+            <p class="text-center text-slate-500 mb-16">The Tools & Technologies I Use to Deliver Results</p>
+            <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+                <div class="flex flex-col items-center">
+                    <div class="text-6xl text-sky-500 mb-4"><i class="fas fa-database"></i></div>
+                    <h3 class="text-xl font-semibold text-slate-800">SQL</h3>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="text-6xl text-sky-500 mb-4"><i class="fab fa-python"></i></div>
+                    <h3 class="text-xl font-semibold text-slate-800">Python (Pandas)</h3>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="text-6xl text-sky-500 mb-4"><i class="fas fa-chart-pie"></i></div>
+                    <h3 class="text-xl font-semibold text-slate-800">Power BI</h3>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="text-6xl text-sky-500 mb-4"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="text-xl font-semibold text-slate-800">Tableau</h3>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="text-6xl text-sky-500 mb-4"><i class="fas fa-magnifying-glass-chart"></i></div>
+                    <h3 class="text-xl font-semibold text-slate-800">Statistical Analysis</h3>
+                </div>
+                 <div class="flex flex-col items-center">
+                    <div class="text-6xl text-sky-500 mb-4"><i class="fas fa-file-excel"></i></div>
+                    <h3 class="text-xl font-semibold text-slate-800">Advanced Excel</h3>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="text-6xl text-sky-500 mb-4"><i class="fas fa-leaf"></i></div>
+                    <h3 class="text-xl font-semibold text-slate-800">Lean Six Sigma</h3>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="text-6xl text-sky-500 mb-4"><i class="fas fa-briefcase"></i></div>
+                    <h3 class="text-xl font-semibold text-slate-800">Financial Analysis</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Projects -->
+    <section id="projects" class="bg-white py-24 fade-in-section">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-4 section-title">Project Portfolio</h2>
+            <p class="text-center text-slate-500 mb-16">Demonstrating Theory in Practice</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="card p-8">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Manufacturing Inventory Optimization</h3>
+                    <p class="text-slate-600 mb-6">Achieved 98% accuracy in inventory tracking by designing and implementing a 13-table RDBMS, using advanced SQL to identify and rectify critical data inconsistencies.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">SQL</span><span class="skill-badge">RDBMS Design</span>
+                    </div>
+                </div>
+                <div class="card p-8">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Customer Growth Strategy</h3>
+                    <p class="text-slate-600 mb-6">Drove a 20% boost in market penetration by analyzing 1,500+ customer records. Built predictive regression models and used Hypothesis Testing & ANOVA to deliver actionable business insights.</p>
+                     <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">Statistical Modeling</span><span class="skill-badge">Regression</span>
+                    </div>
+                </div>
+                <div class="card p-8">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Sales Trend & Seasonality Analysis</h3>
+                    <p class="text-slate-600 mb-6">Identified a 25% surge in festive sales through Exploratory Data Analysis (EDA) in Python. Developed visualizations that enabled sharper, data-driven campaign planning.</p>
+                     <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">Python (Pandas)</span><span class="skill-badge">Data Visualization</span>
+                    </div>
+                </div>
+                 <div class="card p-8">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Renewable Energy Sector Analysis</h3>
+                    <p class="text-slate-600 mb-6">Evaluated financial health and capital structure for 9 listed firms by computing 15+ key ratios. Delivered a comprehensive report highlighting sector-specific growth opportunities and risks.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">Financial Analysis</span><span class="skill-badge">Risk Assessment</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Toolkit Section -->
+    <section id="toolkit" class="py-24 fade-in-section">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-4 section-title">Analytics Toolkit</h2>
+            <p class="text-center text-slate-500 mb-16">Practical tools and templates to accelerate your business analysis.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Template 1 -->
+                <div class="card p-8 text-center flex flex-col items-center">
+                    <div class="text-5xl text-green-500 mb-4"><i class="fas fa-calculator"></i></div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">CLV Calculator</h3>
+                    <p class="text-slate-600 mb-6 flex-grow">An Excel-compatible template to easily calculate Customer Lifetime Value and identify your most valuable customer segments.</p>
+                    <button data-modal="clvModal" class="btn-primary mt-auto">Learn More</button>
+                </div>
+                <!-- Template 2 -->
+                <div class="card p-8 text-center flex flex-col items-center">
+                    <div class="text-5xl text-blue-500 mb-4"><i class="fas fa-users"></i></div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">RFM Segmentation</h3>
+                    <p class="text-slate-600 mb-6 flex-grow">A ready-to-use, Excel-compatible model for segmenting customers based on Recency, Frequency, and Monetary value.</p>
+                    <button data-modal="rfmModal" class="btn-primary mt-auto">Learn More</button>
+                </div>
+                <!-- Template 3 -->
+                <div class="card p-8 text-center flex flex-col items-center">
+                    <div class="text-5xl text-purple-500 mb-4"><i class="fas fa-chart-bar"></i></div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Sales Forecast Dashboard</h3>
+                    <p class="text-slate-600 mb-6 flex-grow">A downloadable Power BI template file (.pbix) for creating a dynamic sales forecast dashboard.</p>
+                    <button data-modal="salesModal" class="btn-primary mt-auto">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="bg-white py-24 fade-in-section">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-4 section-title">Professional Experience</h2>
+            <p class="text-center text-slate-500 mb-16">Bridging Academia and Industry</p>
+            <div class="max-w-3xl mx-auto">
+                <div class="card p-8 mb-8">
+                    <div class="flex justify-between items-start flex-wrap">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">Member, Junior Student Placement Committee</h3>
+                            <p class="text-slate-600 font-medium">NMIMS, Mumbai</p>
+                        </div>
+                        <p class="text-slate-500 text-right mt-2 sm:mt-0 font-medium">Jul 2025 - Present</p>
+                    </div>
+                    <ul class="mt-4 list-disc list-inside text-slate-700 space-y-2">
+                        <li>Coordinating Summer Internship and Final Placement logistics for a batch of 700+ MBA students.</li>
+                        <li>Leveraging data analytics to monitor placement trends and inform strategic adjustments to improve outcomes.</li>
+                    </ul>
+                </div>
+                <div class="card p-8">
+                     <div class="flex justify-between items-start flex-wrap">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">Summer Trainee</h3>
+                            <p class="text-slate-600 font-medium">Lucknow Metro Rail Corporation Ltd</p>
+                        </div>
+                        <p class="text-slate-500 text-right mt-2 sm:mt-0 font-medium">Jun 2019 - Jul 2019</p>
+                    </div>
+                    <ul class="mt-4 list-disc list-inside text-slate-700 space-y-2">
+                        <li>Acquired technical expertise in large-scale signalling and telecommunication systems for urban transport networks.</li>
+                        <li>Gained hands-on experience in safety compliance, control room coordination, and critical train operations.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="bg-white py-24 fade-in-section">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-4 section-title">Let's Connect</h2>
+            <p class="text-center text-slate-500 mb-12">I'm currently seeking new opportunities. Let's build something great together.</p>
+            <div class="max-w-xl mx-auto text-center">
+                <div class="flex justify-center items-center space-x-8">
+                    <a href="mailto:tanu.verma008@nmims.in" class="text-slate-600 hover:text-sky-600 transition duration-300">
+                        <i class="fas fa-envelope text-5xl"></i>
+                    </a>
+                     <a href="https://www.linkedin.com/in/tanu-v-6890301a2/" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-sky-600 transition duration-300">
+                        <i class="fab fa-linkedin text-5xl"></i>
+                    </a>
+                </div>
+                 <p class="mt-8 text-lg text-slate-600"><strong>Email:</strong> tanu.verma008@nmims.in</p>
+                 <p class="mt-2 text-lg text-slate-600"><strong>Phone:</strong> +91 7388619111</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-300 py-6">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Tanu Verma. Designed to make an impression.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- CLV Modal -->
+    <div id="clvModal" class="modal-overlay">
+        <div class="relative modal-content">
+            <i class="fas fa-times modal-close"></i>
+            <h3 class="text-2xl font-bold text-slate-800 mb-4">Customer Lifetime Value (CLV) Calculator</h3>
+            <p class="text-slate-600 mb-6">This CSV template helps you calculate the total net profit a company can expect from a customer. It is compatible with Excel, Google Sheets, and other spreadsheet software.</p>
+            <h4 class="font-bold text-slate-800 mb-2">How to Use:</h4>
+            <ol class="list-decimal list-inside text-slate-700 space-y-2 mb-6">
+                <li><strong>Download & Open:</strong> Download the .csv file and open it in your preferred spreadsheet program (e.g., Microsoft Excel).</li>
+                <li><strong>Input Data:</strong> Replace the sample data with your customer transaction data, including Customer ID, Order Date, and Order Value.</li>
+                <li><strong>Analyze:</strong> Use pivot tables or formulas to calculate metrics like purchase frequency and average order value to feed into your CLV model.</li>
+            </ol>
+            <button id="downloadClvBtn" class="btn-secondary w-full text-center">Download Template (.csv)</button>
+        </div>
+    </div>
+
+    <!-- RFM Modal -->
+    <div id="rfmModal" class="modal-overlay">
+        <div class="relative modal-content">
+            <i class="fas fa-times modal-close"></i>
+            <h3 class="text-2xl font-bold text-slate-800 mb-4">RFM Segmentation Model</h3>
+            <p class="text-slate-600 mb-6">Use this CSV data template to segment your customers based on their purchasing behavior: Recency, Frequency, and Monetary value.</p>
+            <h4 class="font-bold text-slate-800 mb-2">How to Use:</h4>
+            <ol class="list-decimal list-inside text-slate-700 space-y-2 mb-6">
+                <li><strong>Download & Open:</strong> Download the .csv file and open it in a tool like Excel or import it into a Python script.</li>
+                <li><strong>Paste Data:</strong> Add your own sales data, ensuring it has columns for Customer ID, Order Date, and Order Value.</li>
+                <li><strong>Calculate RFM:</strong> Use formulas (in Excel) or a script (in Python) to calculate the Recency, Frequency, and Monetary value for each customer.</li>
+                <li><strong>Assign Segments:</strong> Create rules to assign customers to segments like 'Champions', 'At Risk', etc., based on their RFM scores.</li>
+            </ol>
+            <button id="downloadRfmBtn" class="btn-secondary w-full text-center">Download Template (.csv)</button>
+        </div>
+    </div>
+
+    <!-- Sales Forecast Modal -->
+    <div id="salesModal" class="modal-overlay">
+        <div class="relative modal-content">
+            <i class="fas fa-times modal-close"></i>
+            <h3 class="text-2xl font-bold text-slate-800 mb-4">Sales Forecast Dashboard</h3>
+            <p class="text-slate-600 mb-6">A complete Power BI template file (.pbix) with sample data. Download it, open it in Power BI Desktop, and connect your own data source to get started.</p>
+            <h4 class="font-bold text-slate-800 mb-2">How to Use:</h4>
+            <ol class="list-decimal list-inside text-slate-700 space-y-2 mb-6">
+                <li><strong>Download & Open:</strong> Download the .pbix file and open it in Power BI Desktop.</li>
+                <li><strong>Explore Sample:</strong> Familiarize yourself with the dashboard layout and visualizations using the included sample data.</li>
+                <li><strong>Connect Your Data:</strong> In the 'Home' tab, go to 'Transform data' -> 'Data source settings'. Select the sample data source and click 'Change Source...' to connect to your own sales data file.</li>
+                <li><strong>Apply & Refresh:</strong> Map your data columns if needed, then close the editor and refresh the dashboard. Your visualizations will update automatically.</li>
+            </ol>
+            <a href="https://github.com/microsoft/powerbi-desktop-samples/raw/main/Retail%20Analysis%20Sample/Retail%20Analysis%20Sample%20PBIX.pbix" download="Sales_Forecast_Template.pbix" class="btn-secondary w-full text-center block">Download Template (.pbix)</a>
+        </div>
+    </div>
+
+
+    <script>
+        // --- Mobile Menu Logic ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelectorAll('#mobile-menu a');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                 mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // --- Scroll Animation Logic ---
+        const sections = document.querySelectorAll('.fade-in-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- Modal Logic ---
+        const modalButtons = document.querySelectorAll('[data-modal]');
+        modalButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const modalId = button.getAttribute('data-modal');
+                const modal = document.getElementById(modalId);
+                if(modal) {
+                    modal.classList.add('is-visible');
+                }
+            });
+        });
+
+        const modalOverlays = document.querySelectorAll('.modal-overlay');
+        modalOverlays.forEach(overlay => {
+            overlay.addEventListener('click', (event) => {
+                if (event.target === overlay || event.target.classList.contains('modal-close')) {
+                    overlay.classList.remove('is-visible');
+                }
+            });
+        });
+        
+        // --- Template Download Logic ---
+        function createAndDownloadFile(filename, content, contentType) {
+            const blob = new Blob([content], { type: contentType });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // CLV Template
+        document.getElementById('downloadClvBtn').addEventListener('click', () => {
+            const clvContent = 'CustomerID,OrderDate,OrderValue\n101,2025-01-15,150.00\n102,2025-01-16,75.50\n101,2025-02-20,200.00\n103,2025-02-25,50.25\n102,2025-03-10,120.00';
+            createAndDownloadFile('CLV_Calculator_Template.csv', clvContent, 'text/csv;charset=utf-8;');
+        });
+
+        // RFM Template
+        document.getElementById('downloadRfmBtn').addEventListener('click', () => {
+            const rfmContent = 'CustomerID,TransactionID,TransactionDate,Amount\n201,1,2025-10-01,50\n202,2,2025-10-03,75\n201,3,2025-10-05,100\n203,4,2025-09-15,25\n202,5,2025-10-10,120';
+            createAndDownloadFile('RFM_Segmentation_Template.csv', rfmContent, 'text/csv;charset=utf-8;');
+        });
+
+        // --- PDF Generation Logic ---
+        const downloadCvBtn = document.getElementById('download-cv-btn');
+        downloadCvBtn.addEventListener('click', () => {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+                orientation: 'p',
+                unit: 'mm',
+                format: 'a4'
+            });
+
+            // --- CV Content ---
+            const margin = 20;
+            const contentWidth = doc.internal.pageSize.getWidth() - margin * 2;
+            let currentY = 25;
+            const checkAndAddPage = () => {
+                if (currentY > doc.internal.pageSize.getHeight() - 25) { 
+                    doc.addPage();
+                    currentY = 20;
+                }
+            };
+
+            // Header
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(28);
+            doc.text('Tanu Verma', doc.internal.pageSize.getWidth() / 2, currentY, { align: 'center' });
+            currentY += 8;
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(12);
+            doc.text('MBA, Business Analytics', doc.internal.pageSize.getWidth() / 2, currentY, { align: 'center' });
+            currentY += 6;
+            doc.setFontSize(10);
+            doc.setTextColor(80, 80, 80);
+            const contactInfo = 'Mumbai, Maharashtra  •  +91 7388619111  •  tanu.verma008@nmims.in  •  linkedin.com/in/tanu-v-6890301a2';
+            doc.text(contactInfo, doc.internal.pageSize.getWidth() / 2, currentY, { align: 'center' });
+            currentY += 10;
+            
+            doc.setDrawColor(200, 200, 200);
+            doc.line(margin, currentY, doc.internal.pageSize.getWidth() - margin, currentY);
+            currentY += 10;
+
+            const addSection = (title, body) => {
+                checkAndAddPage();
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(14);
+                doc.setTextColor(0, 0, 0);
+                doc.text(title.toUpperCase(), margin, currentY);
+                currentY += 8;
+                body();
+                currentY += 5;
+            };
+            
+            addSection('Summary', () => {
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(10);
+                doc.setTextColor(50, 50, 50);
+                const summaryText = 'A highly analytical and results-driven MBA candidate specializing in Business Analytics with a background in Electronics & Communication Engineering. Proven ability to translate complex datasets into actionable business strategies, demonstrated through academic projects that drove a 20% increase in market penetration and achieved 98% inventory tracking accuracy. Seeking to leverage expertise in SQL, Python, statistical modeling, and financial analysis to solve challenging business problems and contribute to a data-forward organization.';
+                const splitSummary = doc.splitTextToSize(summaryText, contentWidth);
+                doc.text(splitSummary, margin, currentY);
+                currentY += (splitSummary.length * 4) + 5;
+            });
+
+            addSection('Education', () => {
+                 const entries = [
+                    { year: '2025-2027', degree: 'MBA, Business Analytics', school: 'School of Business Management, NMIMS, Mumbai' },
+                    { year: '2017-2021', degree: 'B.Tech, Electronics & Communication', school: 'M. M. M. University of Technology, Gorakhpur', detail: 'CGPA: 8.23/10' },
+                    { year: '2016', degree: 'Higher Secondary (ISC)', school: 'City Montessori Inter College, Lucknow', detail: '93.33%' },
+                    { year: '2014', degree: 'Secondary School (ICSE)', school: 'City Montessori Inter College, Lucknow', detail: '93.67%' }
+                ];
+                entries.forEach(entry => {
+                    checkAndAddPage();
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(10);
+                    doc.text(entry.degree, margin, currentY);
+                    doc.setFont('helvetica', 'normal');
+                    doc.text(entry.year, doc.internal.pageSize.getWidth() - margin, currentY, { align: 'right' });
+                    currentY += 5;
+                    doc.setTextColor(80, 80, 80);
+                    doc.text(entry.school, margin, currentY);
+                    if(entry.detail) doc.text(entry.detail, doc.internal.pageSize.getWidth() - margin, currentY, { align: 'right' });
+                    currentY += 7;
+                    doc.setTextColor(50, 50, 50);
+                });
+            });
+            
+            addSection('Professional Experience', () => {
+                checkAndAddPage();
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(10);
+                doc.text('Member, Junior Student Placement Committee', margin, currentY);
+                doc.setFont('helvetica', 'normal');
+                doc.text('Jul 2025 - Present', doc.internal.pageSize.getWidth() - margin, currentY, {align: 'right'});
+                currentY += 5;
+                doc.setTextColor(80, 80, 80);
+                doc.text('NMIMS, Mumbai', margin, currentY);
+                currentY += 5;
+                const exp1 = [
+                    'Coordinated summer internship and final placement logistics for a batch of 700+ MBA students.',
+                    'Leveraged data analytics to monitor placement trends and inform strategic adjustments to improve outcomes.'
+                ];
+                doc.setTextColor(50, 50, 50);
+                exp1.forEach(line => {
+                    const splitLine = doc.splitTextToSize(line, contentWidth - 4);
+                    doc.text(`- ${splitLine[0]}`, margin + 4, currentY);
+                    currentY += (splitLine.length * 4);
+                });
+                currentY += 5;
+
+                checkAndAddPage();
+                doc.setFont('helvetica', 'bold');
+                doc.text('Summer Trainee', margin, currentY);
+                doc.setFont('helvetica', 'normal');
+                doc.text('Jun 2019 - Jul 2019', doc.internal.pageSize.getWidth() - margin, currentY, {align: 'right'});
+                currentY += 5;
+                doc.setTextColor(80, 80, 80);
+                doc.text('Lucknow Metro Rail Corporation Ltd', margin, currentY);
+                currentY += 5;
+                 const exp2 = [
+                    'Acquired technical expertise in large-scale signalling and telecommunication systems for urban transport networks.',
+                    'Gained hands-on experience in safety compliance, control room coordination, and critical train operations.'
+                ];
+                doc.setTextColor(50, 50, 50);
+                exp2.forEach(line => {
+                    const splitLine = doc.splitTextToSize(line, contentWidth - 4);
+                    doc.text(`- ${splitLine[0]}`, margin + 4, currentY);
+                    currentY += (splitLine.length * 4);
+                });
+            });
+
+            addSection('Project Portfolio', () => {
+                const projects = [
+                    {
+                        title: 'Manufacturing Inventory Optimization',
+                        desc: 'Achieved 98% accuracy in inventory tracking by designing and implementing a 13-table RDBMS, using advanced SQL to identify and rectify critical data inconsistencies.',
+                    },
+                    {
+                        title: 'Customer Growth Strategy',
+                        desc: 'Drove a 20% boost in market penetration by analyzing 1,500+ customer records. Built predictive regression models and used Hypothesis Testing & ANOVA to deliver actionable business insights.',
+                    },
+                    {
+                        title: 'Sales Trend & Seasonality Analysis',
+                        desc: 'Identified a 25% surge in festive sales through Exploratory Data Analysis (EDA) in Python. Developed visualizations that enabled sharper, data-driven campaign planning.',
+                    }
+                ];
+
+                projects.forEach(project => {
+                    checkAndAddPage();
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(10);
+                    const splitTitle = doc.splitTextToSize(project.title, contentWidth);
+                    doc.text(splitTitle, margin, currentY);
+                    currentY += (splitTitle.length * 4) + 1;
+                    
+                    doc.setFont('helvetica', 'normal');
+                    doc.setTextColor(50, 50, 50);
+                    const splitDesc = doc.splitTextToSize(`- ${project.desc}`, contentWidth - 4);
+                    doc.text(splitDesc, margin + 4, currentY);
+                    currentY += (splitDesc.length * 4) + 4;
+                });
+            });
+
+            addSection('Core Competencies', () => {
+                checkAndAddPage();
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(10);
+                doc.setTextColor(50, 50, 50);
+                const skillsText = 'SQL, Python (Pandas), Power BI, Tableau, Statistical Analysis, Advanced Excel, Lean Six Sigma, Financial Analysis, RDBMS Design, Data Visualization, Risk Assessment.';
+                const splitSkills = doc.splitTextToSize(skillsText, contentWidth);
+                doc.text(splitSkills, margin, currentY);
+                currentY += (splitSkills.length * 4) + 5;
+            });
+
+
+            doc.save('Tanu_Verma_Enhanced_CV.pdf');
+        });
+    </script>
+</body>
+</html>
+
